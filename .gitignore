@@ -29,6 +29,7 @@ dist/
 # Local operation artifacts
 backend/img/
 sub2api-account-*.json
+.local/
 scripts/deploy_web_fix.py
 tools/check_remote_*.py
 tools/inspect_*_trace.py

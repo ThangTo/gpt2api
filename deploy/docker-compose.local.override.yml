@@ -1,0 +1,49 @@
+services:
+  mysql:
+    container_name: gpt2api-mysql
+
+  redis:
+    container_name: gpt2api-redis
+
+  flaresolverr:
+    container_name: gpt2api-flaresolverr
+
+  api:
+    container_name: gpt2api-api
+
+  admin:
+    container_name: gpt2api-admin
+
+  openai:
+    container_name: gpt2api-openai
+
+  worker:
+    container_name: gpt2api-worker
+
+  user-web:
+    container_name: gpt2api-user-web
+    ports: !override
+      - "127.0.0.1:17080:80"
+
+  admin-web:
+    container_name: gpt2api-admin-web
+    ports: !override
+      - "127.0.0.1:17088:80"
+
+volumes:
+  klein-mysql-dev-data:
+    name: gpt2api-mysql-data
+  klein-redis-dev-data:
+    name: gpt2api-redis-data
+  klein-logs:
+    name: gpt2api-logs
+  klein-storage:
+    name: gpt2api-storage
+  klein-caddy-data:
+    name: gpt2api-caddy-data
+  klein-caddy-config:
+    name: gpt2api-caddy-config
+
+networks:
+  klein-dev:
+    name: gpt2api-net
